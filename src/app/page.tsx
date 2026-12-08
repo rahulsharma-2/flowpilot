@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { Navigation } from '@/components/navigation';
 import { Brand } from '@/components/brand';
 import { Workflow } from '@/components/workflow';
 import { ContactForm } from '@/components/contact-form';
-import { BRAND, SERVICES, SOCIAL_LINKS, getPublicContact } from '@/lib/config';
+import { BRAND, SOCIAL_LINKS, getPublicContact } from '@/lib/config';
 import { FAQS, PROCESS, PROJECTS } from '@/lib/content';
+import { OFFER_GROUPS, SERVICE_CARDS, TOOLS } from '@/lib/offers';
 import { isGoogleAppsScriptConfigured } from '@/lib/google-apps-script';
 export const dynamic = 'force-dynamic';
 export default function Home() {
@@ -61,32 +63,112 @@ export default function Home() {
             </p>
           </div>
           <div className="services-grid">
-            {SERVICES.map((service) => (
-              <article className="service-card" key={service.id}>
+            {SERVICE_CARDS.map((service, index) => (
+              <article className="service-card" key={service.title}>
                 <div className="service-top">
-                  <span className="micro">/{service.number}</span>
+                  <span className="micro">
+                    /{String(index + 1).padStart(2, '0')}
+                  </span>
                   <span className="service-symbol" aria-hidden="true">
-                    {service.id === 'websites'
-                      ? '↗'
-                      : service.id === 'automation'
-                        ? '✳'
-                        : '⌘'}
+                    {service.symbol}
                   </span>
                 </div>
                 <h3>{service.title}</h3>
-                <p className="service-tagline">{service.description}</p>
                 <p>{service.detail}</p>
-                <ul className="tags">
-                  {service.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                <a className="text-link" href="#contact">
-                  Let’s explore it <span aria-hidden="true">↗</span>
-                  <span className="sr-only">: {service.title}</span>
-                </a>
               </article>
             ))}
+          </div>
+        </section>
+        <section id="plans" className="section container offers-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">SERVICES & PRICING</p>
+              <h2>
+                Clear plans.
+                <br />
+                <span>Room to make them yours.</span>
+              </h2>
+            </div>
+            <p>
+              Explore our starting prices and examples of what each plan can
+              cover. We’ll confirm the details in your quotation.
+            </p>
+          </div>
+          {OFFER_GROUPS.map((group) => (
+            <div className="offer-group" key={group.title}>
+              <div className="offer-group-heading">
+                <h3>{group.title}</h3>
+                <p>{group.intro}</p>
+              </div>
+              <div className="offer-grid">
+                {group.plans.map((plan) => (
+                  <article className="offer-card" key={plan.name}>
+                    <h4>{plan.name}</h4>
+                    <p className="offer-description">{plan.description}</p>
+                    <span className="micro">
+                      {plan.price === 'Custom'
+                        ? 'TAILORED TO YOUR PROJECT'
+                        : 'STARTING AT'}
+                    </span>
+                    <strong>{plan.price}</strong>
+                    <span className="offer-includes">POSSIBLE SCOPE</span>
+                    <ul className="offer-features">
+                      {plan.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                    <a href="#contact" className="button offer-button">
+                      Discuss this plan ↗
+                      <span className="sr-only">
+                        : {group.title}, {plan.name}
+                      </span>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="offer-terms">
+            Prices are in USD. Feature lists are examples; final scope,
+            deliverables and timelines are agreed in your quotation. Third-party
+            subscriptions, hosting and usage charges are additional where
+            applicable.
+          </p>
+        </section>
+        <section id="tools" className="tools-section section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">THE AUTOMATION TOOLKIT</p>
+                <h2>
+                  Good tools.
+                  <br />
+                  <span>Better together.</span>
+                </h2>
+              </div>
+              <p>
+                We choose the right fit for your workflow, access and
+                requirements.
+              </p>
+            </div>
+            <div className="tools-grid">
+              {TOOLS.map((tool, index) => (
+                <article className="tool-card" key={tool.name}>
+                  <div className="tool-card-top">
+                    <span className="micro">0{index + 1} / AUTOMATION</span>
+                    <span className="tool-logo">
+                      <Image src={tool.logo} alt="" width={42} height={42} />
+                    </span>
+                  </div>
+                  <h3>{tool.name}</h3>
+                  <p>{tool.detail}</p>
+                </article>
+              ))}
+            </div>
+            <p className="offer-note">
+              Tools are selected based on compatibility and project needs. Their
+              subscriptions and usage charges are separate.
+            </p>
           </div>
         </section>
         <section className="connection-section">
@@ -266,6 +348,9 @@ export default function Home() {
                 <p>{faq.answer}</p>
               </details>
             ))}
+            <a className="text-link faq-more" href="/faq">
+              See all FAQs ↗
+            </a>
           </div>
         </section>
         <section id="contact" className="section contact-section">
@@ -290,9 +375,7 @@ export default function Home() {
               <div className="contact-note">
                 <span className="tiny-dot" /> Remote studio. Real conversations.
                 <small>
-                  Working with businesses in the US, Canada,
-                  <br />
-                  the UK, and Australia.
+                  Helping businesses build a more connected way of working.
                 </small>
               </div>
             </div>
@@ -350,6 +433,7 @@ export default function Home() {
                 LinkedIn ↗
               </a>
             )}
+            <a href="/faq">FAQs</a>
             <a href="/privacy">Privacy</a>
             <a href="#main">Back to top ↑</a>
           </div>

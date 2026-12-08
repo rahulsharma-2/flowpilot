@@ -1,8 +1,9 @@
 export const NAV_LINKS = [
   { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Selected work' },
+  { href: '#plans', label: 'Pricing' },
+  { href: '#tools', label: 'Tools' },
   { href: '#process', label: 'Process' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/faq', label: 'FAQ' },
 ];
 export const PROJECTS = [
   {
@@ -45,7 +46,7 @@ export const FAQS = [
   {
     question: 'What kinds of businesses do you work with?',
     answer:
-      'Small and growing businesses that want a better website or a more connected way of working. We work remotely with teams in the US, Canada, UK, and Australia.',
+      'Small and growing businesses looking for a stronger online presence or a more connected way of working.',
   },
   {
     question: 'Can we start with just one service?',
@@ -55,7 +56,7 @@ export const FAQS = [
   {
     question: 'How much does a project cost?',
     answer:
-      'Pricing depends on scope, complexity, and the systems involved. After an initial conversation, we provide a clear proposal with deliverables and costs before work begins.',
+      'Our published packages and starting prices are a guide. The final quote depends on your scope, complexity and tools; applicable taxes and third-party costs are additional.',
   },
   {
     question: 'How long will it take?',
@@ -70,6 +71,34 @@ export const FAQS = [
   {
     question: 'What happens after launch?',
     answer:
-      'You receive a handover and documentation. Any ongoing maintenance, monitoring, or support is agreed separately so responsibilities are clear.',
+      'We agree on handover and any ongoing website care or automation support as part of your project scope.',
+  },
+];
+
+export const EXTRA_FAQS = [
+  {
+    question: 'What is included in basic SEO?',
+    answer:
+      'Basic website SEO covers page titles, meta descriptions, heading structure, image alt text and sitemap setup where supported. Ongoing SEO is available separately.',
+  },
+  {
+    question: 'Are domain, hosting and software costs included?',
+    answer:
+      'No. Domain, hosting, subscriptions, paid themes and apps, messaging and AI usage charges are separate. Applicable taxes are additional.',
+  },
+  {
+    question: 'Is a WhatsApp contact button the same as automation?',
+    answer:
+      'A contact button opens a WhatsApp conversation. Automated enquiries, reminders or follow-ups are a separate service with their own setup scope and price.',
+  },
+  {
+    question: 'How do payments work?',
+    answer:
+      'One-time projects are paid 50% in advance and 50% on completion, before launch or handover. Monthly services are payable in advance.',
+  },
+  {
+    question: 'Do you guarantee search rankings or leads?',
+    answer:
+      'No. SEO work focuses on agreed improvements and reporting; rankings, leads and revenue depend on many factors and cannot be guaranteed.',
   },
 ];

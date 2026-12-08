@@ -1464,3 +1464,293 @@ button:disabled {
     height: 36px;
   }
 }
+
+/* Service packages and the tools that can bring workflows together. */
+.launch-offer {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 36px;
+  border: 1px solid #987dff55;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #987dff1f, transparent);
+}
+.launch-offer h3 {
+  font-size: 27px;
+}
+.launch-offer p:not(.eyebrow) {
+  max-width: 660px;
+  font-size: 13px;
+}
+.launch-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+.launch-action strong {
+  font-size: 32px;
+  font-weight: 500;
+}
+.offer-group {
+  margin-top: 65px;
+}
+.offer-group-heading {
+  margin-bottom: 22px;
+}
+.offer-group-heading h3 {
+  font-size: 25px;
+}
+.offer-group-heading p {
+  font-size: 13px;
+}
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.offer-card,
+.tool-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.offer-card h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 20px;
+}
+.offer-card strong {
+  font-size: 21px;
+  font-weight: 500;
+}
+.offer-card p {
+  font-size: 12px;
+  flex: 1;
+}
+.offer-card .text-link {
+  margin-top: 12px;
+}
+.offer-note,
+.offer-terms {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.offer-terms {
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.tools-section {
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tool-card {
+  background: var(--bg);
+}
+.tool-card h3 {
+  font-size: 27px;
+  margin-top: 35px;
+}
+.tool-card p {
+  font-size: 12px;
+}
+.faq-more {
+  margin-top: 25px;
+}
+.faq-page {
+  max-width: 800px;
+  padding-block: 80px;
+}
+.faq-page h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  letter-spacing: -2px;
+}
+.faq-page > p {
+  font-size: 14px;
+}
+.faq-page .faqs {
+  margin: 45px 0;
+}
+@media (max-width: 700px) {
+  .launch-offer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px;
+  }
+  .offer-group {
+    margin-top: 45px;
+  }
+  .offer-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .faq-page {
+    padding-block: 50px;
+  }
+}
+.offer-card .micro {
+  margin-bottom: 10px;
+}
+@media (min-width: 1001px) {
+  .offer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Pricing cards: prominent prices and scannable examples of project scope. */
+.offer-card {
+  padding: 28px 24px;
+  border-radius: 16px;
+}
+.offer-card h4 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.offer-card .offer-description {
+  flex: none;
+  min-height: 62px;
+  margin: 0 0 28px;
+}
+.offer-card strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.offer-includes {
+  align-self: flex-start;
+  margin-top: 28px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+.offer-features {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 0;
+  margin: 24px 0 30px;
+  list-style: none;
+}
+.offer-features li {
+  display: flex;
+  gap: 10px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.offer-features li::before {
+  content: '✓';
+  color: var(--accent);
+}
+.offer-card .offer-button {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 12px;
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tool-logo {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #eae6ee;
+  border-radius: 18px;
+}
+.tool-logo img {
+  display: block;
+  width: 42px;
+  height: 42px;
+}
+
+/* Soft glass surfaces make each service feel distinct from the page. */
+.services-grid {
+  gap: 22px;
+}
+.service-card {
+  position: relative;
+  background: linear-gradient(145deg, #34303fdb, #201e29ed 70%);
+  border: 1px solid #d8c8ff30;
+  box-shadow:
+    0 14px 32px #05040840,
+    0 3px 8px #05040825,
+    inset 0 1px 0 #ffffff1f;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+.service-card .service-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #c5a8ff30;
+  border-radius: 15px;
+  background: #ad91ef16;
+  box-shadow: inset 0 1px 0 #ffffff14;
+  font-size: 25px;
+}
+[data-theme='light'] .service-card {
+  background: linear-gradient(145deg, #ffffffed, #eee8f8d9);
+  border-color: #a992c64d;
+  box-shadow:
+    0 14px 32px #4a2f7317,
+    0 3px 8px #4a2f730d,
+    inset 0 1px 0 #fff;
+}
+[data-theme='light'] .service-card .service-symbol {
+  background: #e9dff9;
+  border-color: #9d7ccf3d;
+  box-shadow: inset 0 1px 0 #ffffffba;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover {
+    z-index: 1;
+    transform: translateY(-6px) scale(1.015);
+    border-color: #c4a7ff82;
+    box-shadow:
+      0 24px 45px #05040855,
+      0 8px 16px #05040830,
+      inset 0 1px 0 #ffffff2b;
+  }
+  [data-theme='light'] .service-card:hover {
+    border-color: #a581d68c;
+    box-shadow:
+      0 24px 46px #56328130,
+      0 8px 18px #5632811a,
+      inset 0 1px 0 #fff;
+  }
+}
+@media (max-width: 700px) {
+  .services-grid {
+    gap: 16px;
+  }
+}

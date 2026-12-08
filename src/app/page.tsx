@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Navigation } from '@/components/navigation';
+import { ServiceVisual } from '@/components/service-visual';
 import { Brand } from '@/components/brand';
 import { Workflow } from '@/components/workflow';
 import { ContactForm } from '@/components/contact-form';
@@ -69,10 +70,8 @@ export default function Home() {
                   <span className="micro">
                     /{String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="service-symbol" aria-hidden="true">
-                    {service.symbol}
-                  </span>
                 </div>
+                <ServiceVisual index={index} />
                 <h3>{service.title}</h3>
                 <p>{service.detail}</p>
               </article>
@@ -111,6 +110,11 @@ export default function Home() {
                         : 'STARTING AT'}
                     </span>
                     <strong>{plan.price}</strong>
+                    {'timeline' in plan && (
+                      <p className="offer-timeline">
+                        Timeline · {plan.timeline}
+                      </p>
+                    )}
                     <span className="offer-includes">POSSIBLE SCOPE</span>
                     <ul className="offer-features">
                       {plan.features.map((feature) => (

@@ -1688,69 +1688,252 @@ button:disabled {
   height: 42px;
 }
 
-/* Soft glass surfaces make each service feel distinct from the page. */
-.services-grid {
-  gap: 22px;
-}
-.service-card {
-  position: relative;
-  background: linear-gradient(145deg, #34303fdb, #201e29ed 70%);
-  border: 1px solid #d8c8ff30;
-  box-shadow:
-    0 14px 32px #05040840,
-    0 3px 8px #05040825,
-    inset 0 1px 0 #ffffff1f;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 300ms ease,
-    border-color 300ms ease;
-}
-.service-card .service-symbol {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #c5a8ff30;
-  border-radius: 15px;
-  background: #ad91ef16;
-  box-shadow: inset 0 1px 0 #ffffff14;
-  font-size: 25px;
-}
-[data-theme='light'] .service-card {
-  background: linear-gradient(145deg, #ffffffed, #eee8f8d9);
-  border-color: #a992c64d;
-  box-shadow:
-    0 14px 32px #4a2f7317,
-    0 3px 8px #4a2f730d,
-    inset 0 1px 0 #fff;
-}
-[data-theme='light'] .service-card .service-symbol {
-  background: #e9dff9;
-  border-color: #9d7ccf3d;
-  box-shadow: inset 0 1px 0 #ffffffba;
+.offer-card .offer-timeline {
+  flex: none;
+  margin: 10px 0 0;
+  font-size: 12px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .service-card:hover {
-    z-index: 1;
-    transform: translateY(-6px) scale(1.015);
-    border-color: #c4a7ff82;
-    box-shadow:
-      0 24px 45px #05040855,
-      0 8px 16px #05040830,
-      inset 0 1px 0 #ffffff2b;
+  .offer-card {
+    transition:
+      transform 280ms ease,
+      box-shadow 280ms ease,
+      border-color 280ms ease;
   }
-  [data-theme='light'] .service-card:hover {
-    border-color: #a581d68c;
-    box-shadow:
-      0 24px 46px #56328130,
-      0 8px 18px #5632811a,
-      inset 0 1px 0 #fff;
+  .offer-card:hover,
+  .offer-card:focus-within {
+    transform: translateY(-7px);
+    border-color: #a386d8;
+    box-shadow: 0 18px 36px #4c318326;
   }
 }
+
+/* Give cards and supporting copy clearer contrast while retaining the palette. */
+.service-card,
+.offer-card,
+.tool-card {
+  border-color: #ffffff2e;
+  background: #24232b;
+}
+.service-card > p,
+.offer-card p,
+.tool-card p {
+  color: #c5c1cf;
+}
+.service-card .micro,
+.offer-card .micro,
+.tool-card .micro {
+  color: #c3b4df;
+}
+[data-theme='light'] .service-card,
+[data-theme='light'] .offer-card,
+[data-theme='light'] .tool-card {
+  background: #fff;
+  border-color: #b9aeca;
+  box-shadow: 0 4px 14px #3b27550d;
+}
+[data-theme='light'] .service-card > p,
+[data-theme='light'] .offer-card p,
+[data-theme='light'] .tool-card p {
+  color: #50455d;
+}
+[data-theme='light'] .service-card .micro,
+[data-theme='light'] .offer-card .micro,
+[data-theme='light'] .tool-card .micro {
+  color: #625076;
+}
+
+/* Illustrative previews add personality without implying live integrations. */
+.service-top {
+  margin-bottom: 14px;
+}
+.service-visual {
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9px;
+  margin-bottom: 25px;
+  background: #312a42;
+  color: #eee8fa;
+}
+.service-visual-2,
+.service-visual-5 {
+  background: #203a32;
+}
+.service-visual-6,
+.service-visual-8 {
+  background: #303954;
+}
+.service-visual-7 {
+  background: #4a3545;
+}
+.service-visual-9 {
+  background: #343549;
+}
+.visual-browser,
+.visual-chat,
+.visual-search,
+.visual-profile,
+.visual-maintenance,
+.visual-identity {
+  width: 76%;
+  max-width: 220px;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  background: #ffffff12;
+  box-shadow: 0 8px 20px #0000001c;
+}
+.visual-browser {
+  height: 78px;
+  overflow: hidden;
+}
+.visual-browser-bar {
+  padding: 5px 8px;
+  font-size: 5px;
+  letter-spacing: 2px;
+  color: #c9b3ec;
+  border-bottom: 1px solid #ffffff21;
+}
+.visual-browser-body {
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+.visual-browser-body span {
+  height: 5px;
+  width: 75%;
+  border-radius: 4px;
+  background: #c7b1f3;
+}
+.visual-browser-body span:nth-child(2) {
+  width: 50%;
+  background: #ffffff75;
+}
+.visual-browser-body span:nth-child(3) {
+  width: 30%;
+  height: 11px;
+  background: #9876dc;
+}
+.visual-browser-site .visual-browser-body {
+  grid-template-columns: 1fr 1fr;
+}
+.visual-browser-site .visual-browser-body span:first-child {
+  grid-column: span 2;
+}
+.visual-brand,
+.visual-connect,
+.visual-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.visual-brand {
+  padding: 14px 22px;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  background: #ffffff12;
+}
+.visual-brand span,
+.visual-crm {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+}
+.visual-flow {
+  gap: 7px;
+}
+.visual-flow span,
+.visual-crm {
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #c7b3ec60;
+  background: #ffffff14;
+  font-size: 10px;
+}
+.visual-flow i,
+.visual-connect i {
+  color: #c3a3f5;
+  font-size: 14px;
+  font-style: normal;
+}
+.visual-chat {
+  padding: 11px;
+  display: grid;
+  gap: 8px;
+  font-size: 9px;
+}
+.visual-chat span {
+  padding: 7px 9px;
+  background: #ffffff16;
+  border-radius: 8px 8px 8px 2px;
+}
+.visual-chat span + span {
+  background: #7756bd;
+  margin-left: 20px;
+  border-radius: 8px 8px 2px 8px;
+}
+.visual-app {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #fff;
+}
+.visual-search,
+.visual-profile,
+.visual-maintenance,
+.visual-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  font-size: 10px;
+}
+.visual-search > span:first-child {
+  font-size: 23px;
+  line-height: 1;
+}
+.visual-search > span:nth-child(2) {
+  flex: 1;
+}
+.visual-search b,
+.visual-profile strong {
+  color: #c7aff3;
+  font-size: 18px;
+}
+.visual-profile > span,
+.visual-maintenance > div,
+.visual-identity > div {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+}
+.visual-profile small,
+.visual-maintenance small,
+.visual-identity small {
+  color: #d0c5dd;
+  font-size: 6px;
+  letter-spacing: 0.7px;
+}
+.visual-identity > span,
+.visual-maintenance > span {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  background: #ffffff21;
+  border-radius: 50%;
+  font-size: 23px;
+}
+.visual-maintenance > span {
+  color: #a9e4c4;
+  font-size: 19px;
+}
 @media (max-width: 700px) {
-  .services-grid {
-    gap: 16px;
+  .service-top {
+    margin-bottom: 14px;
   }
 }

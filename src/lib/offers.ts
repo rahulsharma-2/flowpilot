@@ -50,7 +50,7 @@ export const OFFER_GROUPS = [
       {
         name: 'Website Starter',
         description: 'For businesses that need a professional website.',
-        price: '$499',
+        price: '$399',
         timeline: '3–7 days',
         features: [
           'Single-page or basic multi-page website',
@@ -65,7 +65,7 @@ export const OFFER_GROUPS = [
       {
         name: 'MVP Launch',
         description: 'For founders who want to validate an idea quickly.',
-        price: '$1,499',
+        price: '$999',
         timeline: '3 weeks',
         features: [
           'Mobile app or web app',
@@ -80,7 +80,7 @@ export const OFFER_GROUPS = [
       {
         name: 'Full Product',
         description: 'For founders ready to launch a complete product.',
-        price: '$2,999',
+        price: '$1,499',
         timeline: '5 weeks',
         features: [
           'Mobile app and web app',
@@ -117,7 +117,7 @@ export const OFFER_GROUPS = [
       {
         name: 'Automation Starter',
         description: 'A useful first step away from repetitive work.',
-        price: '$499',
+        price: '$399',
         features: [
           'One focused workflow',
           'Connect everyday business tools',
@@ -128,7 +128,7 @@ export const OFFER_GROUPS = [
       {
         name: 'Automation Growth',
         description: 'Connect more of the work that happens every day.',
-        price: '$1,499',
+        price: '$599',
         features: [
           'Multi-step workflows',
           'Lead capture and routing',
@@ -139,7 +139,7 @@ export const OFFER_GROUPS = [
       {
         name: 'AI Automation',
         description: 'Bring smarter assistance into your workflows.',
-        price: '$2,999',
+        price: '$999',
         features: [
           'AI-assisted workflow steps',
           'Business tool integrations',

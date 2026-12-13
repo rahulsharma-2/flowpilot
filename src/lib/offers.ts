@@ -39,6 +39,14 @@ export const SERVICE_CARDS = [
     title: 'Website Maintenance',
     detail: 'Ongoing care for your website after launch.',
   },
+  {
+    title: 'Analytics & Dashboards',
+    detail: 'Bring your business data together in clear, useful reports.',
+  },
+  {
+    title: 'Email Marketing Automation',
+    detail: 'Set up personalised email journeys for leads and customers.',
+  },
 ] as const;
 
 export const OFFER_GROUPS = [

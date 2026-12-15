@@ -43,7 +43,7 @@ Use the Google account that owns the destination Sheet and should authorize outg
 4. Choose **Deploy → New deployment → Web app**. Execute as **Me** and allow access to **Anyone** so the server can submit without a Google login. Authorize the requested Sheets and email permissions.
 5. Copy the final URL ending in `/exec` into `GOOGLE_APPS_SCRIPT_URL`, then redeploy the website so the new runtime environment revision is applied.
 
-The script creates a focused `Enquiries` sheet with received time, contact details, service, description, submission ID and notification status. It sends a plain-text notification to `flowpilotautomation19@gmail.com`, sets Reply-To to the lead’s address, serializes concurrent submissions and neutralizes spreadsheet-formula prefixes before writing user input. The shared secret is application authentication, not visitor authentication; keep the endpoint and secret out of client code and source control.
+The script creates a focused `Enquiries` sheet with received time, contact details, service, description, submission ID and notification status. It sends a plain-text notification to `contact@flowpilotautomation.in`, sets Reply-To to the lead’s address, serializes concurrent submissions and neutralizes spreadsheet-formula prefixes before writing user input. Update and redeploy the Apps Script for recipient changes to take effect. The shared secret is application authentication, not visitor authentication; keep the endpoint and secret out of client code and source control.
 
 ## Checks
 

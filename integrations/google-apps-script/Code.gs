@@ -8,7 +8,7 @@ const FLOWPILOT = Object.freeze({
     'Submission ID',
     'Email Sent At',
   ],
-  notificationEmail: 'flowpilotautomation19@gmail.com',
+  notificationEmail: 'contact@flowpilotautomation.in',
   sheetName: 'Enquiries',
 });
 

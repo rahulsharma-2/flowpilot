@@ -6,5 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: new URL('/', base).href },
     { url: new URL('/privacy', base).href },
     { url: new URL('/faq', base).href },
+    { url: new URL('/careers', base).href },
   ];
 }

@@ -438,6 +438,7 @@ export default function Home() {
               </a>
             )}
             <a href="/faq">FAQs</a>
+            <a href="/careers">Careers</a>
             <a href="/privacy">Privacy</a>
             <a href="#main">Back to top ↑</a>
           </div>

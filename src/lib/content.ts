@@ -4,6 +4,7 @@ export const NAV_LINKS = [
   { href: '#tools', label: 'Tools' },
   { href: '#process', label: 'Process' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/careers', label: 'Careers' },
 ];
 export const PROJECTS = [
   {
